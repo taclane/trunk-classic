@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.4]
+
+- Needs Trunk Recorder Pro 0.7.0 or later (it was 0.3.1).
+- Neighbors are read as TRP 0.7.0 sends them, `{ identity, freqHz }` with the site's fields under `identity`:
+  the pane's SYS and RFSS-SITE columns and FOLLOWED AS were empty on 0.7.0.
+
 ## [0.2.3]
 
 - Needs Trunk Recorder Pro 0.3.1 or later (it was 0.3.0).

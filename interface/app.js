@@ -586,7 +586,8 @@ function drawNeighbors() {
   // system shown: an adjacent site may be another system's.
   const systems = (rec.status?.systems ?? []).filter((s) => mine(s.shortName));
   const ours = new Map(systems.flatMap((sys) => sys.sites.map((s) => [`${s.identity.sysId}/${s.identity.rfss}/${s.identity.site}`, s.name])));
-  const rows = systems.flatMap((sys) => sys.sites.flatMap((s) => (s.adjacent ?? []).map((a) => ({ sys: sys.shortName, from: s.name, ...a, ours: ours.get(`${a.sysId}/${a.rfss}/${a.site}`) ?? "" }))));
+  // Each neighbor is { identity, freqHz } (since TRP 0.7.0): identity holds the fields of the system's kind.
+  const rows = systems.flatMap((sys) => sys.sites.flatMap((s) => (s.adjacent ?? []).map(({ identity: a, freqHz }) => ({ sys: sys.shortName, from: s.name, ...a, freqHz, ours: ours.get(`${a.sysId}/${a.rfss}/${a.site}`) ?? "" }))));
   const any = systems.length > 0;
   drawTable(
     "neighbors",
