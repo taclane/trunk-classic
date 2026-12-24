@@ -2,6 +2,7 @@
 // Live state comes from `status` (2/s) and `decodeDetail`; the talkgroup and
 // radio tables are polled from the radio registry (`radioQuery`) every few
 // seconds. See API-NOTES.md for what a push would do better.
+import * as client from "/api/client.js";
 import { TrunkClient, LivePlayer, escapeHtml as esc } from "/api/client.js";
 
 // The registry tables are asked for again when something they show has changed
@@ -898,8 +899,10 @@ $("system").onchange = (ev) => setSystem(ev.target.value);
 
 // The log, and the decoder's detail of each system shown.
 const subscribe = () => rec.subscribe(["log", ...chosen().map((n) => `decode:${n}`)]);
+/** What `listen` names a system by: its id from Trunk Recorder Pro 0.8.3, whose client.js has `systemId`; its short name before. (0: no system's id.) */
+const listenSystem = (short) => (client.systemId ? ([...(rec.config?.systems ?? []), ...(rec.config?.conventional ?? [])].find((s) => s.shortName === short)?.id ?? 0) : short);
 // Live audio of the system shown; with "All", of every system.
-const listenTo = () => rec.listen(ui.system === ALL ? {} : { system: ui.system });
+const listenTo = () => rec.listen(ui.system === ALL ? {} : { system: listenSystem(ui.system) });
 
 // 1-7: on a wide screen, 1 and 2 show or hide channels and events, and 3-7
 // choose the pane on the right (again: none); on a narrow one, the pane.
