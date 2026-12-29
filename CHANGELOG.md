@@ -5,6 +5,9 @@
 - Needs Trunk Recorder Pro 0.7.0 or later (it was 0.3.1).
 - Neighbors are read as TRP 0.7.0 sends them, `{ identity, freqHz }` with the site's fields under `identity`:
   the pane's SYS and RFSS-SITE columns and FOLLOWED AS were empty on 0.7.0.
+- `L` with one system chosen plays it again on TRP 0.8.3 and later, which takes a system's id in place of its short name.
+- STATE says `UNK`, `NOSRC` and `NOREC` again on recorders after 0.5.3, which spell the reasons another way, and
+  `NOFRQ` for a call with no frequency.
 
 ## [0.2.3]
 
