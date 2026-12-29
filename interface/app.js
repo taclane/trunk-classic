@@ -329,7 +329,9 @@ function siteRate(key) {
   return { mps: (good + bad) / dt, pct: good + bad ? (100 * good) / (good + bad) : null };
 }
 
-const STATE = { encrypted: "ENC", ignored: "IGN", unknown_tg: "UNK", no_source: "NOSRC", no_recorder: "NOREC" };
+// Why a call on the air isn't recorded (CallView.reason). The recorder after v0.5.3 spells them
+// in camelCase; the snake_case ones are v0.5.3's and older.
+const STATE = { encrypted: "ENC", ignored: "IGN", unknownTg: "UNK", noSource: "NOSRC", noRecorder: "NOREC", noFrequency: "NOFRQ", unknown_tg: "UNK", no_source: "NOSRC", no_recorder: "NOREC" };
 
 // A conventional system's config, or none.
 const convOf = (name) => (rec.config?.conventional ?? []).find((c) => c.shortName === name);
