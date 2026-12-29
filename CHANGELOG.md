@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.4]
+
+- `L` with one system chosen plays it again on Trunk Recorder Pro 0.8.3 and later, which names a system by its id
+  in `listen` instead of its short name. Earlier versions still work.
+
 ## [0.2.3]
 
 - Needs Trunk Recorder Pro 0.3.1 or later (it was 0.3.0).
