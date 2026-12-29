@@ -715,6 +715,7 @@ $("pause").onclick = togglePause;
 
 rec.on("status", (m) => {
   offset = Date.now() / 1000 - m.status.nowS;
+  if (ui.listening && ui.system !== ALL && listenId(ui.system) !== heardAs) listenTo();
   const systems = m.status.systems.filter((s) => mine(s.shortName));
   if (!systems.length) return mark("header", "sites");
   const now = Date.now() / 1000;
@@ -899,7 +900,17 @@ $("system").onchange = (ev) => setSystem(ev.target.value);
 // The log, and the decoder's detail of each system shown.
 const subscribe = () => rec.subscribe(["log", ...chosen().map((n) => `decode:${n}`)]);
 // Live audio of the system shown; with "All", of every system.
-const listenTo = () => rec.listen(ui.system === ALL ? {} : { system: ui.system });
+// `listen` knows a system by its id, or on a recorder before 0.8.3 by its short name (undefined: not told yet).
+const listenId = (name) => {
+  const i = rec.status?.systemNames?.indexOf(name) ?? -1;
+  return i < 0 ? undefined : rec.status.systemIds ? rec.status.systemIds[i] : name;
+};
+let heardAs; // the system last asked for, as listenId has it
+function listenTo() {
+  heardAs = ui.system === ALL ? null : listenId(ui.system);
+  if (heardAs === undefined) rec.listen(false); // until the status names it
+  else rec.listen(heardAs === null ? {} : { system: heardAs });
+}
 
 // 1-7: on a wide screen, 1 and 2 show or hide channels and events, and 3-7
 // choose the pane on the right (again: none); on a narrow one, the pane.
